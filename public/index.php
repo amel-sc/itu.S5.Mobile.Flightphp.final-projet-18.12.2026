@@ -148,7 +148,7 @@ Flight::route('POST /devis', function () {
             $refus = array_merge($refus, $erreursCapacite);
         }
 
-        // Vérifier R4 : durée du séjour et nombre d'adultes
+        // Vérifier R4 même si R3 a échoué
         $erreursSejour = ValidationSejour::valider(
             $saisie['arrivee'],
             $saisie['depart'],
@@ -158,8 +158,8 @@ Flight::route('POST /devis', function () {
         $refus = array_merge($refus, $erreursSejour);
     }
 
-    // 6. Vérifier R2 : disponibilité uniquement si aucune erreur
-    if (count($refus) === 0) {
+    // 6. Vérifier R2 si les dates sont valides
+    if (count($erreursDates) === 0) {
 
         $disponibilite = new DisponibiliteService();
 
@@ -174,28 +174,25 @@ Flight::route('POST /devis', function () {
         }
     }
 
-    // 7. Préparer le résultat
-    $resultat = [
-        'erreurs' => $refus,
-        'lignes' => [],
-        'detail' => [],
-        'reservable' => count($refus) === 0
-    ];
+    if (count($refus) > 0) {
 
-    if (count($refus) === 0) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $refus
+            ]
+        ]);
 
-        $resultat['lignes'][] = [
-            'Validation R1 à R4',
-            'Validées'
-        ];
+    } else {
+
+        page([
+            'saisie' => $saisie,
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Demande acceptable.'
+            ]
+        ]);
     }
-
-    // 8. Réafficher la page
-    page([
-        'saisie' => $saisie,
-        'jour' => $jour,
-        'resultat' => $resultat
-    ]);
 });
 
 
