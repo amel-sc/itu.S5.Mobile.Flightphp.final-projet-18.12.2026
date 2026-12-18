@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\DisponibiliteService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -57,16 +58,41 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function () {
 
     $demande = demande();
-    $jour = jourDuFormulaire();
 
-    // $service = new DevisService();
+    $disponibilite = new DisponibiliteService();
 
-    // $resultat = $service->calculer($demande, $jour);
+    // Vérifier la disponibilité
+    $estDisponible = $disponibilite->estDisponible(
+        $demande['id_bungalow'],
+        $demande['arrivee'],
+        $demande['depart']
+    );
 
-    page([
-        'saisie' => $demande,
-        'resultat' => null
-    ]);
+    // Liste des refus
+    $refus = [];
+
+    // R1, R3 et R4 seront également vérifiées ici
+    // ...
+
+    if (!$estDisponible) {
+        $refus[] = "Le bungalow n'est pas disponible pour cette période.";
+    }
+
+    // Afficher le résultat
+    if (count($refus) > 0) {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => $refus]
+        ]);
+    } else {
+        page([
+            'saisie' => $demande,
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Demande acceptable.'
+            ]
+        ]);
+    }
 });
 //   POST /reserver       enregistre la réservation
 Flight::route('POST /reserver', function () {

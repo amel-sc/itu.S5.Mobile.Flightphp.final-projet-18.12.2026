@@ -8,7 +8,7 @@ use Bungalows\Base;
 final class DisponibiliteService
 {
     // function pour déterminer la disponibilité d'un bungalow
-    public static function estDisponible(
+    public function estDisponible(
         int $idBungalow,
         string $arrivee,
         string $depart,
