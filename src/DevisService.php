@@ -7,6 +7,22 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // fonction pour calculer la remise en ariary
+    public function getRemiseAr(int $remise, int $sousTotal): int {
+        $remiseAr = $sousTotal * ($remise / 100);
+
+        return (int) round($remiseAr, 0, PHP_ROUND_HALF_UP);
+    }
+
+    // fonction pour calculer la remise la plus haute
+    public function getRemisePlusHaute(int $remiseNuit, int $remiseFidelite): int {
+        if ($remiseNuit >= $remiseFidelite) {
+            return $remiseNuit;
+        }
+
+        return $remiseFidelite;
+    }
+
     // fonction pour calculer la remise de fidélite
     public function getRemiseFidelite(
         string $email,
