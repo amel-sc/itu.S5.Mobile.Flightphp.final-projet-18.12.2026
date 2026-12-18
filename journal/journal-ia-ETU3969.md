@@ -26,7 +26,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5   | 14h00             | ChatGPT               | modif de prixNuit                                       | gardée                                |                                                  | Vanille, 4 → 7 février 2027, inconnu,3,612000 | `c6d4c55 `     |
 | 6   | 14h30             | ChatGPT               | fonction valider duree minimum                          | gardée                                |                                                  | Vanille, 15 → 16 juillet 2027, inconnu,1/0    | `44580c5`      |
 | 7   | 15h               | ChatGPT               | fonction et regle pour annuler                          | gardée                                |                                                  | cliquer bouton annuler                        | `5cd8e51`      |
-| 8   | 16h12             | ChatGPT               | modif annuler ajouter verification haute saison         | gardée                                |                                                  | annuler reservation durant haute saison       | ``             |
+| 8   | 16h12             | ChatGPT               | modif annuler ajouter verification haute saison         | gardée                                |                                                  | annuler reservation durant haute saison       | `3ff2a77`      |
 
 
 
