@@ -17,8 +17,15 @@ final class DisponibiliteService
         $db = Base::ouvrir();
 
         // Convertir les dates
-        $departFormat = Dates::lire($depart);
-        $arriveeFormat = Dates::lire($arrivee);
+        $departDate = Dates::lire($depart);
+        $arriveeDate = Dates::lire($arrivee);
+
+        if ($departDate === null || $arriveeDate === null) {
+            return false;
+        }
+
+        $departFormat = $departDate->format('Y-m-d');
+        $arriveeFormat = $arriveeDate->format('Y-m-d');
 
         $query = "SELECT COUNT(*)
             FROM reservation
