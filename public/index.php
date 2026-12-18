@@ -17,6 +17,7 @@ use Bungalows\DisponibiliteService;
 use Bungalows\DevisService;
 use Bungalows\Saison;
 use Bungalows\TarificationService;
+use Bungalows\ValidationDureeMinimum;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -168,6 +169,14 @@ Flight::route('POST /devis', function () {
         );
 
         $refus = array_merge($refus, $erreursSejour);
+        
+        // R7 : vérifier la durée minimale du séjour.
+        $erreursDureeMinimum = ValidationDureeMinimum::valider(
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+
+        $refus = array_merge($refus, $erreursDureeMinimum);
     }
 
     // 6. Vérifier R2 : disponibilité.

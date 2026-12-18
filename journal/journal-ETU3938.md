@@ -15,27 +15,27 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
-|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 12h20 | 1 | Contrôle de la disponibilité de bungalow (R2) | `a85e7c0` | Reservation dans Baobab :  Arrivée = 04/09/2026 et Départ = 12/09/2026 : refus. | |
-| 2 | 18/12 14h04 | 2 | Récupérer la remise selon les nuits de réservation (R8) | `eaf5d6b` | 8 nuits affiche 10% de remise, 19 nuits affiche 15% de remise | |
-| 3 | | | | | | |
+| N°  | Date et heure           | Niveau | Tâche réalisée                                          | Hash du commit | Jeu d'essai vérifié                                                             | Remarque                              |
+| --- | ----------------------- | ------ | ------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------- | ------------------------------------- |
+| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3)                               | `a1b2c3d`      | Vanille 2/5 : refus                                                             | Oubli de l'arrondi supérieur, corrigé |
+| 1   | 18/12 12h20             | 1      | Contrôle de la disponibilité de bungalow (R2)           | `a85e7c0`      | Reservation dans Baobab :  Arrivée = 04/09/2026 et Départ = 12/09/2026 : refus. |                                       |
+| 2   | 18/12 14h04             | 2      | Récupérer la remise selon les nuits de réservation (R8) | `eaf5d6b`      | 8 nuits affiche 10% de remise, 19 nuits affiche 15% de remise                   |                                       |
+| 3   |                         |        |                                                         |                |                                                                                 |                                       |
 
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| ------ | --------- | ------------------------ | ------------------- |
+| 1      |           |                          |                     |
+| 2      |           |                          |                     |
+| 3      |           |                          |                     |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
-|---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| ------ | ------------- | ---- |
+| 1      | `niveau-1`    |      |
+| 2      | `niveau-2`    |      |
+| 3      | `niveau-3`    |      |
