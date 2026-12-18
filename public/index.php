@@ -214,6 +214,12 @@ Flight::route('POST /devis', function () {
             $saisie['depart']
         );
 
+        // calculer la remise final
+        $remisePlusHaute = $devisService->getRemisePlusHaute($remiseNuit, $remiseFidelite);
+
+        // calculer la remise en ar
+        $remiseAr = $devisService->getRemiseAr($remisePlusHaute, $sousTotal);
+
         // tarif de la nuité
         $dateNuit = new DateTimeImmutable($saisie['arrivee']);
         $dateDepart = new DateTimeImmutable($saisie['depart']);
@@ -242,6 +248,8 @@ Flight::route('POST /devis', function () {
                 ['Sous-total', $sousTotal],
                 ['Remise (Nombre de nuit)', $remiseNuit . ' %'],
                 ['Remise (Fidélité)', $remiseFidelite . ' %'],
+                ['Remise (La plus haute)', $remisePlusHaute . ' %'],
+                ['Remise (En ariary)', $remiseAr],
                 ['Prix total du séjour', $total . ' Ar']
             ],
             'detail' => $detail,
