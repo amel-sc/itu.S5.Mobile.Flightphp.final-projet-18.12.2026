@@ -11,6 +11,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\DisponibiliteService;
 use Bungalows\ValidationDates;
+use Bungalows\ValidationCapacite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -137,7 +138,7 @@ Flight::route('POST /devis', function () {
     // 1. Récupérer les données du formulaire
     $saisie = demande();
 
-    // 2. Récupérer la date du jour (simulation)
+    // 2. Récupérer la date du jour
     $jour = jourDuFormulaire();
 
     // 3. Vérifier la règle R1
@@ -147,7 +148,43 @@ Flight::route('POST /devis', function () {
         $jour
     );
 
-    // 4. Préparer le résultat
+    // 4. Vérifier R3 uniquement si les dates sont valides
+    if (count($erreurs) === 0) {
+
+        // Ouvrir la base de données
+        $db = Base::ouvrir();
+
+        // Rechercher la capacité du bungalow
+        $requete = $db->prepare(
+            'SELECT capacite FROM bungalow WHERE id = :id'
+        );
+
+        $requete->execute([
+            'id' => $saisie['id_bungalow']
+        ]);
+
+        $bungalow = $requete->fetch();
+
+        // Vérifier que le bungalow existe
+        if ($bungalow === false) {
+
+            $erreurs[] = 'Le bungalow sélectionné est inconnu.';
+
+        } else {
+
+            // Vérifier la règle R3
+            $erreursCapacite = ValidationCapacite::valider(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                (int) $bungalow['capacite']
+            );
+
+            // Ajouter les erreurs de capacité
+            $erreurs = array_merge($erreurs, $erreursCapacite);
+        }
+    }
+
+    // 5. Préparer le résultat
     $resultat = [
         'erreurs' => $erreurs,
         'lignes' => [],
@@ -157,12 +194,12 @@ Flight::route('POST /devis', function () {
 
     if (count($erreurs) === 0) {
         $resultat['lignes'][] = [
-            'Validation des dates',
-            'Dates valides'
+            'Validation des dates et de la capacité',
+            'Validées'
         ];
     }
 
-    // 5. Réafficher la page avec les résultats
+    // 6. Réafficher la page
     page([
         'saisie' => $saisie,
         'jour' => $jour,
