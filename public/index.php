@@ -1,10 +1,18 @@
 <?php
 declare(strict_types=1);
 
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\ValidationDates;
+use Bungalows\ValidationCapacite;
+use Bungalows\ValidationSejour;
+use Bungalows\DisponibiliteService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -50,11 +58,142 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function () {
+
+    $db = Base::ouvrir();
+
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    // $service = new ReservationService();
+
+    // $message = $service->reserver($db, $demande, $jour);
+
+    page([
+        'saisie' => $demande,
+        'message' => null
+    ]);
+});
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function ($id) {
+
+    $db = Base::ouvrir();
+
+    $jour = jourDuFormulaire();
+
+    // $service = new ReservationService();
+
+    // $message = $service->annuler($db, (int) $id, $jour);
+
+    page([
+        'message' => null
+    ]);
+});
+
+//   POST /devis          calcule et affiche le devis, ou les refus
+Flight::route('POST /devis', function () {
+
+    // 1. Récupérer les données du formulaire
+    $saisie = demande();
+
+    // 2. Récupérer la date du jour
+    $jour = jourDuFormulaire();
+
+    // 3. Initialiser la liste des refus
+    $refus = [];
+
+    // 4. Vérifier R1 : validité des dates
+    $erreursDates = ValidationDates::valider(
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $jour
+    );
+
+    $refus = array_merge($refus, $erreursDates);
+
+    // 5. Vérifier R3 et R4 uniquement si R1 est valide
+    if (count($refus) === 0) {
+
+        // Ouvrir la base de données
+        $db = Base::ouvrir();
+
+        // Rechercher la capacité du bungalow
+        $requete = $db->prepare(
+            'SELECT capacite FROM bungalow WHERE id = :id'
+        );
+
+        $requete->execute([
+            'id' => $saisie['id_bungalow']
+        ]);
+
+        $bungalow = $requete->fetch();
+
+        // Vérifier R3 : capacité du bungalow
+        if ($bungalow === false) {
+
+            $refus[] = 'Le bungalow sélectionné est inconnu.';
+
+        } else {
+
+            $erreursCapacite = ValidationCapacite::valider(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                (int) $bungalow['capacite']
+            );
+
+            $refus = array_merge($refus, $erreursCapacite);
+        }
+
+        // Vérifier R4 même si R3 a échoué
+        $erreursSejour = ValidationSejour::valider(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['adultes']
+        );
+
+        $refus = array_merge($refus, $erreursSejour);
+    }
+
+    // 6. Vérifier R2 si les dates sont valides
+    if (count($erreursDates) === 0) {
+
+        $disponibilite = new DisponibiliteService();
+
+        $estDisponible = $disponibilite->estDisponible(
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+
+        if (!$estDisponible) {
+            $refus[] = "Le bungalow n'est pas disponible pour cette période.";
+        }
+    }
+
+    if (count($refus) > 0) {
+
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $refus
+            ]
+        ]);
+
+    } else {
+
+        page([
+            'saisie' => $saisie,
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Demande acceptable.'
+            ]
+        ]);
+    }
+});
+
 
 Flight::start();
