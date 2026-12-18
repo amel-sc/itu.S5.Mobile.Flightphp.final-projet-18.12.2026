@@ -7,6 +7,25 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // fonction pour calculer la remise la plus haute
+    public function getRemisePlusHaute(int $remiseNuit, int $remiseFidelite) {
+        $remiseFinal = 0;
+
+        if ($remiseNuit == $remiseFidelite) {
+            $remiseFinal = $remiseNuit;
+        }
+
+        else if ($remiseNuit < $remiseFidelite) {
+            $remiseFinal = $remiseFidelite;
+        }
+
+        else {
+            $remiseFinal = $remiseNuit;
+        }
+
+        return $remiseFinal;
+    }
+
     // fonction pour calculer la remise de fidélite
     public function getRemiseFidelite(
         string $email,
