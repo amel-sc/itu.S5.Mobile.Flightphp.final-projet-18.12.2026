@@ -22,7 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2   | 12h24                   | 1      | Validation capacite(R3)              | `6d66808`      | Ylang 2/1                                       |                                       |
 | 3   | 12h48                   | 1      | Validation sejour                    | `40c9ee8`      | Vanille,10 février → 13 mars 2027 , 2 / 0       |                                       |
 | 4   | 13h59                   | 2      | Calcul prix nuite en fonction saison | `c186e74`      | Vanille,8 février → 15 février 2027 , 1 / 0     |                                       |
-| 5   | 14h31                   | 2      | Calcul majoration weekend            | ``             | Vanille, 4 → 7 février 2027, inconnu	,3,612 000 |                                       |
+| 5   | 14h31                   | 2      | Calcul majoration weekend            | `c6d4c55 `     | Vanille, 4 → 7 février 2027, inconnu	,3,612 000 |                                       |
 
 
 
