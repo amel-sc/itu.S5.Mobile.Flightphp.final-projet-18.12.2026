@@ -98,7 +98,7 @@ final class DevisService
     public function getRemiseNuit($datearrivee, $datedepart) {
         $remise = 0;
 
-        // récupérer le nombre de jour
+        // récupérer le nombre de nuit
         $nbJours = Dates::ecartJours($datearrivee, $datedepart);
 
         if ($nbJours >= 14) {
