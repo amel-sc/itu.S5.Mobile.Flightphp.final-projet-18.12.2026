@@ -22,6 +22,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1   | 11h46             | ChatGPT               | Regles de validations des date et explication de lire() | gardée                                |                                                  | depart < arrivee                            | `a227ee9`      |
 | 2   | 12h16             | ChatGPT               | Calcul capacite occupe                                  | gardée                                |                                                  | Ylang 2/1                                   | `6d66808`      |
 | 3   | 12h20             | ChatGPT               | Validation durre sejour                                 | gardée                                |                                                  | vanille,10 février → 13 mars 2027 , 2 / 0   | `40c9ee8 `     |
+| 4   | 13h30             | ChatGPT               | calcul coefficient saison ,prix nuite                   | gardée                                |                                                  | Vanille,8 février → 15 février 2027 , 1 / 0 | `c186e74`      |
+
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -33,3 +35,4 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 - [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.
+**

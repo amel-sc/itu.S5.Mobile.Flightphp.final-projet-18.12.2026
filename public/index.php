@@ -15,6 +15,8 @@ use Bungalows\ValidationCapacite;
 use Bungalows\ValidationSejour;
 use Bungalows\DisponibiliteService;
 use Bungalows\DevisService;
+use Bungalows\Saison;
+use Bungalows\TarificationService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -99,16 +101,20 @@ Flight::route('POST /annuler/@id', function ($id) {
 //   POST /devis          calcule et affiche le devis, ou les refus
 Flight::route('POST /devis', function () {
 
-    // 1. Récupérer les données du formulaire
+    // 1. Récupérer les données du formulaire.
     $saisie = demande();
 
-    // 2. Récupérer la date du jour
+    // 2. Récupérer la date du jour.
     $jour = jourDuFormulaire();
 
-    // 3. Initialiser la liste des refus
+    // 3. Initialiser les variables.
     $refus = [];
+    $prixBase = 0;
+    $detail = [];
+    $total = 0;
+    $bungalowExiste = false;
 
-    // 4. Vérifier R1 : validité des dates
+    // 4. Vérifier R1 : validité des dates.
     $erreursDates = ValidationDates::valider(
         $saisie['arrivee'],
         $saisie['depart'],
@@ -117,15 +123,16 @@ Flight::route('POST /devis', function () {
 
     $refus = array_merge($refus, $erreursDates);
 
-    // 5. Vérifier R3 et R4 uniquement si R1 est valide
-    if (count($refus) === 0) {
+    // 5. Vérifier R3 et R4 si les dates sont valides.
+    if (count($erreursDates) === 0) {
 
-        // Ouvrir la base de données
         $db = Base::ouvrir();
 
-        // Rechercher la capacité du bungalow
+        // Récupérer la capacité et le prix de base.
         $requete = $db->prepare(
-            'SELECT capacite FROM bungalow WHERE id = :id'
+            'SELECT capacite, prix_base
+             FROM bungalow
+             WHERE id = :id'
         );
 
         $requete->execute([
@@ -134,13 +141,16 @@ Flight::route('POST /devis', function () {
 
         $bungalow = $requete->fetch();
 
-        // Vérifier R3 : capacité du bungalow
         if ($bungalow === false) {
 
             $refus[] = 'Le bungalow sélectionné est inconnu.';
 
         } else {
 
+            $bungalowExiste = true;
+            $prixBase = (int) $bungalow['prix_base'];
+
+            // R3 : vérifier la capacité.
             $erreursCapacite = ValidationCapacite::valider(
                 $saisie['adultes'],
                 $saisie['enfants'],
@@ -150,7 +160,7 @@ Flight::route('POST /devis', function () {
             $refus = array_merge($refus, $erreursCapacite);
         }
 
-        // Vérifier R4 même si R3 a échoué
+        // R4 : vérifier la durée et le nombre d'adultes.
         $erreursSejour = ValidationSejour::valider(
             $saisie['arrivee'],
             $saisie['depart'],
@@ -160,8 +170,8 @@ Flight::route('POST /devis', function () {
         $refus = array_merge($refus, $erreursSejour);
     }
 
-    // 6. Vérifier R2 si les dates sont valides
-    if (count($erreursDates) === 0) {
+    // 6. Vérifier R2 : disponibilité.
+    if (count($erreursDates) === 0 && $bungalowExiste) {
 
         $disponibilite = new DisponibiliteService();
 
@@ -176,9 +186,10 @@ Flight::route('POST /devis', function () {
         }
     }
 
+    // 7. Calculer les prix des nuits avec R5.
     if (count($refus) > 0) {
 
-        page([
+       page([
             'saisie' => $saisie,
             'resultat' => [
                 'erreurs' => $refus
@@ -198,14 +209,38 @@ Flight::route('POST /devis', function () {
             $saisie['arrivee'],
             $saisie['depart']
         );
+      
+        // tarif de la nuité
+        $dateNuit = new DateTimeImmutable($saisie['arrivee']);
+        $dateDepart = new DateTimeImmutable($saisie['depart']);
+
+        while ($dateNuit < $dateDepart) {
+
+            $date = $dateNuit->format('Y-m-d');
+
+            $prixNuit = TarificationService::prixNuit(
+                $prixBase,
+                $date
+            );
+
+            $detail[] = [
+                $date,
+                $prixNuit
+            ];
+            $total += $prixNuit;
+
+            $dateNuit = $dateNuit->modify('+1 day');
+        }
 
         $resultat = [
             'lignes' => [
                 ['Nombre de nuits', $nbNuits . ' nuit(s)'],
                 ['Sous-total', $sousTotal],
                 ['Remise', $remise . ' %'],
+                ['Prix total du séjour', $total . ' Ar']
             ],
-            'detail' => [],
+            'detail' => $detail,
+            'erreurs' => [],
             'reservable' => true
         ];
 
