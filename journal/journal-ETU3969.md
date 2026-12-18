@@ -24,6 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4   | 13h59                   | 2      | Calcul prix nuite en fonction saison | `c186e74`      | Vanille,8 février → 15 février 2027 , 1 / 0     |                                       |
 | 5   | 14h31                   | 2      | Calcul majoration weekend            | `c6d4c55 `     | Vanille, 4 → 7 février 2027, inconnu	,3,612 000 |                                       |
 | 6   | 14h52                   | 2      | valider duree minumum                | `44580c5`      | Vanille, 15 → 16 juillet 2027, inconnu,1/0      |                                       |
+| 7   | 15h54                   | 3      | annulation reservation               | ``             |                                                 |                                       |
+
 
 
 
