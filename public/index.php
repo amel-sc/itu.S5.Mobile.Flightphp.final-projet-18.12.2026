@@ -1,10 +1,15 @@
 <?php
 declare(strict_types=1);
 
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\DisponibiliteService;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationCapacite;
 
@@ -56,8 +61,77 @@ Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
+Flight::route('POST /devis', function () {
+
+    $demande = demande();
+
+    $disponibilite = new DisponibiliteService();
+
+    // Vérifier la disponibilité
+    $estDisponible = $disponibilite->estDisponible(
+        $demande['id_bungalow'],
+        $demande['arrivee'],
+        $demande['depart']
+    );
+
+    // Liste des refus
+    $refus = [];
+
+    // R1, R3 et R4 seront également vérifiées ici
+    // ...
+
+    if (!$estDisponible) {
+        $refus[] = "Le bungalow n'est pas disponible pour cette période.";
+    }
+
+    // Afficher le résultat
+    if (count($refus) > 0) {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => $refus]
+        ]);
+    } else {
+        page([
+            'saisie' => $demande,
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Demande acceptable.'
+            ]
+        ]);
+    }
+});
 //   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function () {
+
+    $db = Base::ouvrir();
+
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    // $service = new ReservationService();
+
+    // $message = $service->reserver($db, $demande, $jour);
+
+    page([
+        'saisie' => $demande,
+        'message' => null
+    ]);
+});
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function ($id) {
+
+    $db = Base::ouvrir();
+
+    $jour = jourDuFormulaire();
+
+    // $service = new ReservationService();
+
+    // $message = $service->annuler($db, (int) $id, $jour);
+
+    page([
+        'message' => null
+    ]);
+});
 
 Flight::route('POST /devis', function () {
 
