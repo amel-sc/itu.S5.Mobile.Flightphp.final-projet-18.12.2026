@@ -70,13 +70,13 @@ final class DevisService
     }
 
     // fonction pour calculer le sous total d'une reservation
-    public function getSousTotal($datearrivee, $datedepart, $idBungalow) {
-        $sousTotal = 0;
+    public function getSousTotal(
+        string $datearrivee,
+        string $datedepart,
+        int $idBungalow
+    ): int {
 
-        // récupérer le nombre de jour
-        $nbJours = Dates::ecartJours($datearrivee, $datedepart);
-
-        // Récupérer le prix de base du bungalow
+        // 1. Récupérer le prix de base du bungalow.
         $db = Base::ouvrir();
 
         $stmt = $db->prepare(
@@ -89,9 +89,25 @@ final class DevisService
 
         $prixBase = $stmt->fetchColumn();
 
-        $sousTotal = $prixBase * $nbJours;
+        // 2. Initialiser le sous-total.
+        $sousTotal = 0;
 
-        return (int) $sousTotal;
+        // 3. Récupérer toutes les nuits du séjour.
+        $listeNuits = Dates::nuits($datearrivee, $datedepart);
+
+        // 4. Calculer le prix de chaque nuit.
+        foreach ($listeNuits as $date) {
+
+            $prixNuit = TarificationService::prixNuit(
+                (int) $prixBase,
+                $date
+            );
+
+            $sousTotal += $prixNuit;
+        }
+
+        // 5. Retourner le sous-total.
+        return $sousTotal;
     }
 
     // fonction pour calculer le remise selon les nuits
@@ -103,12 +119,10 @@ final class DevisService
 
         if ($nbJours >= 14) {
             $remise = 15;
-        }
-
-        else if ($nbJours >= 7) {
+        } else if ($nbJours >= 7) {
             $remise = 10;
         }
 
         return $remise;
     }
-} 
+}
