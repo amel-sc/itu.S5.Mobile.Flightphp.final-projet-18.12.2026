@@ -51,8 +51,44 @@ Les seuils en jours de la colonne « haute saison » sont ceux écrits entre par
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. La condition qui couvre les quatres cas est :
+
+
+    
+    $debut1 < $fin2 && $fin1 > $debut2
+    
+
+2. La disponibilité doit accepter une nouvelle réservation qui commence le jour même où une ancienne réservation se termine, car le jour de l'arrivée n'est généralement une nuit passée.
+
+
+    #### Exemple dans la vie réelle
+    Imaginons un bungalow réservé par deux clients :
+    - Client A : du 10 au 15 décembre.
+    - Client B : du 15 au 20 décembre.
+
+    Le client A paie les nuits du 10, 11, 12, 13 et 14 décembre. Le client B paie celles du 15, 16, 17, 18 et 19 décembre.
+
+3. La différence est que R9 détermine si une remise de fidélité a le droit d'exister, tandis que R10 détermine quelle remise appliquer lorsque plusieurs remises sont possibles.
+
+
+
+4. La taxe de séjour est de 28 000 Ar parce qu'elle est calculée uniquement sur les 7 premières nuits, même si le client reste 14 nuits.
+
+
+
+    D'après la règle R11 :
+    - Taxe : 2 000 Ar par adulte et par nuit.
+    - Seules les 7 premières nuits sont taxables.
+    - Les enfants ne paient pas cette taxe.
+
+    Dans l'exemple F :
+    - Nombre de nuits : 14.
+    - Nombre d'adultes : 2 (déduit du montant de la taxe).
+    - Nombre de nuits taxables : 7.
+
+    Calcul : 2,000 x 2 x 7 = 28,000 Ar
+
+    Donc, même si le client reste 14 nuits, il ne paie pas davantage de taxe après la septième nuit.
 
 ## Bogue le plus instructif
 
