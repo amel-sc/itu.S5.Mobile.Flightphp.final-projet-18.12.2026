@@ -7,6 +7,27 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // function pour calculer le nombre de sejours terminés par client
+    public function getNombreSejoursTermines(string $email, $date): int
+    {
+        $db = Base::ouvrir();
+
+        $stmt = $db->prepare("
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE LOWER(TRIM(email_client)) = LOWER(TRIM(:email))
+            AND statut = 'CONFIRMEE'
+            AND depart <= :jour
+        ");
+
+        $stmt->execute([
+            ':email' => $email,
+            ':jour' => $date
+        ]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     // fonction pour calculer le sous total d'une reservation
     public function getSousTotal($datearrivee, $datedepart, $idBungalow) {
         $sousTotal = 0;
