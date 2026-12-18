@@ -11,7 +11,8 @@ final class DevisService
     public function getRemiseFidelite(
         string $email,
         string $arrivee,
-        string $depart
+        string $depart,
+        string $jour
     ): int {
 
         // Vérifier la haute saison
@@ -20,7 +21,7 @@ final class DevisService
         }
 
         // Compter les séjours terminés
-        $nombreSejours = $this->getNombreSejoursTermines($email);
+        $nombreSejours = $this->getNombreSejoursTermines($email, $jour);
 
         if ($nombreSejours >= 5) {
             return 8;
@@ -48,14 +49,14 @@ final class DevisService
     }
 
     // fonction pour calculer le nombre de sejours terminés par client
-    public function getNombreSejoursTermines(string $email, $date): int
+    public function getNombreSejoursTermines(string $email, string $date): int
     {
         $db = Base::ouvrir();
 
         $stmt = $db->prepare("
             SELECT COUNT(*)
             FROM reservation
-            WHERE LOWER(TRIM(email_client)) = LOWER(TRIM(:email))
+            WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
             AND statut = 'CONFIRMEE'
             AND depart <= :jour
         ");
@@ -94,7 +95,7 @@ final class DevisService
     }
 
     // fonction pour calculer le remise selon les nuits
-    public function getRemise($datearrivee, $datedepart, $sousTotal) {
+    public function getRemiseNuit($datearrivee, $datedepart) {
         $remise = 0;
 
         // récupérer le nombre de jour
