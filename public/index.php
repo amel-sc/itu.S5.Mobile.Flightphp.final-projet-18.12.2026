@@ -9,10 +9,10 @@ error_reporting(E_ALL);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-use Bungalows\DisponibiliteService;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationCapacite;
 use Bungalows\ValidationSejour;
+use Bungalows\DisponibiliteService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -61,46 +61,6 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-// Flight::route('POST /devis', function () {
-
-//     $demande = demande();
-
-//     $disponibilite = new DisponibiliteService();
-
-//     // Vérifier la disponibilité
-//     $estDisponible = $disponibilite->estDisponible(
-//         $demande['id_bungalow'],
-//         $demande['arrivee'],
-//         $demande['depart']
-//     );
-
-//     // Liste des refus
-//     $refus = [];
-
-//     // R1, R3 et R4 seront également vérifiées ici
-//     // ...
-
-//     if (!$estDisponible) {
-//         $refus[] = "Le bungalow n'est pas disponible pour cette période.";
-//     }
-
-//     // Afficher le résultat
-//     if (count($refus) > 0) {
-//         page([
-//             'saisie' => $demande,
-//             'resultat' => ['erreurs' => $refus]
-//         ]);
-//     } else {
-//         page([
-//             'saisie' => $demande,
-//             'message' => [
-//                 'type' => 'ok',
-//                 'texte' => 'Demande acceptable.'
-//             ]
-//         ]);
-//     }
-// });
 //   POST /reserver       enregistre la réservation
 Flight::route('POST /reserver', function () {
 
@@ -134,6 +94,7 @@ Flight::route('POST /annuler/@id', function ($id) {
     ]);
 });
 
+//   POST /devis          calcule et affiche le devis, ou les refus
 Flight::route('POST /devis', function () {
 
     // 1. Récupérer les données du formulaire
@@ -142,19 +103,25 @@ Flight::route('POST /devis', function () {
     // 2. Récupérer la date du jour
     $jour = jourDuFormulaire();
 
-    // 3. Vérifier la règle R1
-    $erreurs = ValidationDates::valider(
+    // 3. Initialiser la liste des refus
+    $refus = [];
+
+    // 4. Vérifier R1 : validité des dates
+    $erreursDates = ValidationDates::valider(
         $saisie['arrivee'],
         $saisie['depart'],
         $jour
     );
 
-    // 4. Vérifier R3 et R4 uniquement si les dates sont valides
-    if (count($erreurs) === 0) {
+    $refus = array_merge($refus, $erreursDates);
 
-        // Vérifier la règle R3
+    // 5. Vérifier R3 et R4 uniquement si R1 est valide
+    if (count($refus) === 0) {
+
+        // Ouvrir la base de données
         $db = Base::ouvrir();
 
+        // Rechercher la capacité du bungalow
         $requete = $db->prepare(
             'SELECT capacite FROM bungalow WHERE id = :id'
         );
@@ -165,52 +132,71 @@ Flight::route('POST /devis', function () {
 
         $bungalow = $requete->fetch();
 
+        // Vérifier R3 : capacité du bungalow
         if ($bungalow === false) {
 
-            $erreurs[] = 'Le bungalow sélectionné est inconnu.';
+            $refus[] = 'Le bungalow sélectionné est inconnu.';
 
         } else {
 
-            // Vérification de la capacité
             $erreursCapacite = ValidationCapacite::valider(
                 $saisie['adultes'],
                 $saisie['enfants'],
                 (int) $bungalow['capacite']
             );
 
-            $erreurs = array_merge($erreurs, $erreursCapacite);
+            $refus = array_merge($refus, $erreursCapacite);
+        }
 
-            // Vérification de la règle R4
-            $erreursSejour = ValidationSejour::valider(
-                $saisie['arrivee'],
-                $saisie['depart'],
-                $saisie['adultes']
-            );
+        // Vérifier R4 : durée du séjour et nombre d'adultes
+        $erreursSejour = ValidationSejour::valider(
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $saisie['adultes']
+        );
 
-            $erreurs = array_merge($erreurs, $erreursSejour);
+        $refus = array_merge($refus, $erreursSejour);
+    }
+
+    // 6. Vérifier R2 : disponibilité uniquement si aucune erreur
+    if (count($refus) === 0) {
+
+        $disponibilite = new DisponibiliteService();
+
+        $estDisponible = $disponibilite->estDisponible(
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+
+        if (!$estDisponible) {
+            $refus[] = "Le bungalow n'est pas disponible pour cette période.";
         }
     }
 
-    // 5. Préparer le résultat
+    // 7. Préparer le résultat
     $resultat = [
-        'erreurs' => $erreurs,
+        'erreurs' => $refus,
         'lignes' => [],
         'detail' => [],
-        'reservable' => false
+        'reservable' => count($refus) === 0
     ];
 
-    if (count($erreurs) === 0) {
+    if (count($refus) === 0) {
+
         $resultat['lignes'][] = [
-            'Validation des dates, de la capacité et du séjour',
+            'Validation R1 à R4',
             'Validées'
         ];
     }
 
-    // 6. Réafficher la page
+    // 8. Réafficher la page
     page([
         'saisie' => $saisie,
         'jour' => $jour,
         'resultat' => $resultat
     ]);
 });
+
+
 Flight::start();
