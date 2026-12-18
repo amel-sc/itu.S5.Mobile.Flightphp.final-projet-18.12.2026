@@ -9,30 +9,18 @@ final class DevisService
 {
     // fonction pour calculer la remise en ariary
     public function getRemiseAr(int $remise, int $sousTotal): int {
-        $remiseAr = 0;
-
         $remiseAr = $sousTotal * ($remise / 100);
 
-        return (int) ceil($remiseAr); 
+        return (int) round($remiseAr, 0, PHP_ROUND_HALF_UP);
     }
 
     // fonction pour calculer la remise la plus haute
     public function getRemisePlusHaute(int $remiseNuit, int $remiseFidelite): int {
-        $remiseFinal = 0;
-
-        if ($remiseNuit == $remiseFidelite) {
-            $remiseFinal = $remiseNuit;
+        if ($remiseNuit >= $remiseFidelite) {
+            return $remiseNuit;
         }
 
-        else if ($remiseNuit < $remiseFidelite) {
-            $remiseFinal = $remiseFidelite;
-        }
-
-        else {
-            $remiseFinal = $remiseNuit;
-        }
-
-        return $remiseFinal;
+        return $remiseFidelite;
     }
 
     // fonction pour calculer la remise de fidélite
