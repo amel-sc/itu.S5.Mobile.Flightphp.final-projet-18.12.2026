@@ -7,6 +7,68 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // fonction pour calculer la remise de fidélite
+    public function getRemiseFidelite(
+        string $email,
+        string $arrivee,
+        string $depart,
+        string $jour
+    ): int {
+
+        // Vérifier la haute saison
+        if ($this->contientHauteSaison($arrivee, $depart)) {
+            return 0;
+        }
+
+        // Compter les séjours terminés
+        $nombreSejours = $this->getNombreSejoursTermines($email, $jour);
+
+        if ($nombreSejours >= 5) {
+            return 8;
+        }
+
+        if ($nombreSejours >= 2) {
+            return 5;
+        }
+
+        return 0;
+    }
+
+    // fonction pour vérifier si un sejour contient une hautesaison
+    public function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        $nuits = Dates::nuits($arrivee, $depart);
+
+        foreach ($nuits as $nuit) {
+            if (Saison::coefficient($nuit) === 150) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // fonction pour calculer le nombre de sejours terminés par client
+    public function getNombreSejoursTermines(string $email, string $date): int
+    {
+        $db = Base::ouvrir();
+
+        $stmt = $db->prepare("
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+            AND statut = 'CONFIRMEE'
+            AND depart <= :jour
+        ");
+
+        $stmt->execute([
+            ':email' => $email,
+            ':jour' => $date
+        ]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     // fonction pour calculer le sous total d'une reservation
     public function getSousTotal($datearrivee, $datedepart, $idBungalow) {
         $sousTotal = 0;
@@ -33,10 +95,10 @@ final class DevisService
     }
 
     // fonction pour calculer le remise selon les nuits
-    public function getRemise($datearrivee, $datedepart, $sousTotal) {
+    public function getRemiseNuit($datearrivee, $datedepart) {
         $remise = 0;
 
-        // récupérer le nombre de jour
+        // récupérer le nombre de nuit
         $nbJours = Dates::ecartJours($datearrivee, $datedepart);
 
         if ($nbJours >= 14) {
