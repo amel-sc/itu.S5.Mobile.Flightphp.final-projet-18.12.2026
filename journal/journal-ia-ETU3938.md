@@ -23,6 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 11h20 | Assistant ChatGPT | Comment déterminer que deux date (debut et fin) se chevauche | gardée | aucune | Lecture et compréhension de la formule donnée par l'assistant | `85eae3f` |
 | 3 | 13h40 | Assitant ChatGPT | créer une fonction pour calculer le sous total d'une reservation | modifiée | J'ai juste pris la fonction qui récupère le prix de base d'un bungalow et j'ai fait le reste | Vérifier que la requête est correct | `13d8c73` |
 | 4 | 14h30 | Assistant ChatGPT | Créer une fonction pour récupérer la remise total d'un client | modifiée | la colonne pour récupérer l'email, de email_client à email | `8c471b1` | 
+| 5 | 15h18 | Assistant ChatGPT | Vérifier si les fonctions pour récupérer la plus haute remise et pour calculer la remise la plus haute sont correcte | gardée | | `54cf0cc` | 
 
 ## Bilan personnel (trois à cinq lignes)
 
