@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** CHARLES Amel Soanasy
+**Numéro étudiant :** ETU3938
+**Binôme avec :** RAKOTONIAINA Miantra Vahatrasoa (ETU3969)
 
 ## Mode d'emploi
 
