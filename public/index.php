@@ -10,6 +10,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\DisponibiliteService;
+use Bungalows\ValidationDates;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -55,7 +56,7 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
@@ -128,6 +129,44 @@ Flight::route('POST /annuler/@id', function ($id) {
 
     page([
         'message' => null
+    ]);
+});
+
+Flight::route('POST /devis', function () {
+
+    // 1. Récupérer les données du formulaire
+    $saisie = demande();
+
+    // 2. Récupérer la date du jour (simulation)
+    $jour = jourDuFormulaire();
+
+    // 3. Vérifier la règle R1
+    $erreurs = ValidationDates::valider(
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $jour
+    );
+
+    // 4. Préparer le résultat
+    $resultat = [
+        'erreurs' => $erreurs,
+        'lignes' => [],
+        'detail' => [],
+        'reservable' => false
+    ];
+
+    if (count($erreurs) === 0) {
+        $resultat['lignes'][] = [
+            'Validation des dates',
+            'Dates valides'
+        ];
+    }
+
+    // 5. Réafficher la page avec les résultats
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => $resultat
     ]);
 });
 
