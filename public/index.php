@@ -69,6 +69,36 @@ Flight::route('POST /devis', function () {
     ]);
 });
 //   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function () {
+
+    $db = Base::ouvrir();
+
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    // $service = new ReservationService();
+
+    // $message = $service->reserver($db, $demande, $jour);
+
+    page([
+        'saisie' => $demande,
+        'message' => null
+    ]);
+});
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function ($id) {
+
+    $db = Base::ouvrir();
+
+    $jour = jourDuFormulaire();
+
+    // $service = new ReservationService();
+
+    // $message = $service->annuler($db, (int) $id, $jour);
+
+    page([
+        'message' => null
+    ]);
+});
 
 Flight::start();
