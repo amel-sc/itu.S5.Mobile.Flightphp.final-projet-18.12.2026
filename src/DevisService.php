@@ -8,11 +8,11 @@ use Bungalows\Base;
 final class DevisService
 {
     // fonction pour calculer le sous total d'une reservation
-    public function getSousTotal($datedebut, $datefin, $idBungalow) {
+    public function getSousTotal($datearrivee, $datedepart, $idBungalow) {
         $sousTotal = 0;
 
         // récupérer le nombre de jour
-        $nbJours = Dates::ecartJours($datefin, $datedebut);
+        $nbJours = Dates::ecartJours($datearrivee, $datedepart);
 
         // Récupérer le prix de base du bungalow
         $db = Base::ouvrir();
@@ -33,18 +33,18 @@ final class DevisService
     }
 
     // fonction pour calculer le remise selon les nuits
-    public function getRemise($datedebut, $datefin, $sousTotal) {
+    public function getRemise($datearrivee, $datedepart, $sousTotal) {
         $remise = 0;
 
         // récupérer le nombre de jour
-        $nbJours = Dates::ecartJours($datefin, $datedebut);
+        $nbJours = Dates::ecartJours($datearrivee, $datedepart);
 
         if ($nbJours >= 14) {
-            $remise = $sousTotal * (1-15);
+            $remise = 15;
         }
 
         else if ($nbJours >= 7) {
-            $remise = $sousTotal * (1-10);
+            $remise = 10;
         }
 
         return $remise;

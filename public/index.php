@@ -9,10 +9,12 @@ error_reporting(E_ALL);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationCapacite;
 use Bungalows\ValidationSejour;
 use Bungalows\DisponibiliteService;
+use Bungalows\DevisService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -184,13 +186,36 @@ Flight::route('POST /devis', function () {
         ]);
 
     } else {
+        $devisService = new DevisService();
+        // calculer le sous total
+        $sousTotal = $devisService->getSousTotal($saisie['arrivee'], $saisie['depart'], $saisie['id_bungalow']);
+
+        // calculer la remise
+        $remise = $devisService->getRemise($saisie['arrivee'], $saisie['depart'], $sousTotal);
+
+        // calculer le nombre de nuit
+        $nbNuits = Dates::ecartJours(
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+
+        $resultat = [
+            'lignes' => [
+                ['Nombre de nuits', $nbNuits . ' nuit(s)'],
+                ['Sous-total', $sousTotal],
+                ['Remise', $remise . ' %'],
+            ],
+            'detail' => [],
+            'reservable' => true
+        ];
 
         page([
             'saisie' => $saisie,
             'message' => [
                 'type' => 'ok',
                 'texte' => 'Demande acceptable.'
-            ]
+            ],
+            'resultat' => $resultat
         ]);
     }
 });
