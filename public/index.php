@@ -206,12 +206,16 @@ Flight::route('POST /devis', function () {
         ]);
 
     } else {
+        
         $devisService = new DevisService();
         // calculer le sous total
         $sousTotal = $devisService->getSousTotal($saisie['arrivee'], $saisie['depart'], $saisie['id_bungalow']);
-
-        // calculer la remise
-        $remise = $devisService->getRemise($saisie['arrivee'], $saisie['depart'], $sousTotal);
+        
+        // calculer la remise par le nombre de nuit
+        $remiseNuit = $devisService->getRemiseNuit($saisie['arrivee'], $saisie['depart']);
+        
+        // caluler la remise sur la fidélité
+        $remiseFidelite = $devisService->getRemiseFidelite($saisie['email'], $saisie['arrivee'], $saisie['depart'], $jour);
 
         // calculer le nombre de nuit
         $nbNuits = Dates::ecartJours(
@@ -245,7 +249,8 @@ Flight::route('POST /devis', function () {
             'lignes' => [
                 ['Nombre de nuits', $nbNuits . ' nuit(s)'],
                 ['Sous-total', $sousTotal],
-                ['Remise', $remise . ' %'],
+                ['Remise (Nombre de nuit)', $remiseNuit . ' %'],
+                ['Remise (Fidélité)', $remiseFidelite . ' %'],
                 ['Prix total du séjour', $total . ' Ar']
             ],
             'detail' => $detail,
