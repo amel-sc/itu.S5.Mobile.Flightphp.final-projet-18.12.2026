@@ -208,8 +208,6 @@ Flight::route('POST /devis', function () {
     } else {
         
         $devisService = new DevisService();
-        // calculer le sous total
-        $sousTotal = $devisService->getSousTotal($saisie['arrivee'], $saisie['depart'], $saisie['id_bungalow']);
         
         // calculer la remise par le nombre de nuit
         $remiseNuit = $devisService->getRemiseNuit($saisie['arrivee'], $saisie['depart']);
@@ -226,9 +224,6 @@ Flight::route('POST /devis', function () {
         // calculer la remise final
         $remisePlusHaute = $devisService->getRemisePlusHaute($remiseNuit, $remiseFidelite);
 
-        // calculer la remise en ar
-        $remiseAr = $devisService->getRemiseAr($remisePlusHaute, $sousTotal);
-
         // calculer le taxe de sejour
         $taxeSejour = $devisService->getTaxeSejour(
             $saisie['adultes'],
@@ -239,6 +234,7 @@ Flight::route('POST /devis', function () {
         $dateNuit = new DateTimeImmutable($saisie['arrivee']);
         $dateDepart = new DateTimeImmutable($saisie['depart']);
 
+        $sousTotal = 0;
         while ($dateNuit < $dateDepart) {
 
             $date = $dateNuit->format('Y-m-d');
@@ -252,10 +248,22 @@ Flight::route('POST /devis', function () {
                 $date,
                 $prixNuit
             ];
-            $total += $prixNuit;
+            $sousTotal += $prixNuit;
 
             $dateNuit = $dateNuit->modify('+1 day');
         }
+
+        // calculer la remise en ar
+        $remiseAr = $devisService->getRemiseAr($remisePlusHaute, $sousTotal);
+
+        // calculer le net
+        $net = $sousTotal - $remiseAr;
+
+        // calculer la total
+        $total = $net + $taxeSejour;
+
+        // calculer l'acompte
+        $acompte = $devisService->getAcompte($net, $saisie['arrivee'], $jour);
 
         $resultat = [
             'lignes' => [
@@ -263,10 +271,12 @@ Flight::route('POST /devis', function () {
                 ['Sous-total', $sousTotal],
                 ['Remise (Nombre de nuit)', $remiseNuit . ' %'],
                 ['Remise (Fidélité)', $remiseFidelite . ' %'],
-                ['Remise (La plus haute)', $remisePlusHaute . ' %'],
+                ['Remise (Plus haute)', $remisePlusHaute . ' %'],
                 ['Remise (En ariary)', $remiseAr],
+                ['Net', $net],
                 ['Taxe de sejour', $taxeSejour],
-                ['Prix total du séjour', $total . ' Ar']
+                ['Total', $total],
+                ['Acompte', $acompte]
             ],
             'detail' => $detail,
             'erreurs' => [],
