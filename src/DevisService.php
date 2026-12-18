@@ -7,8 +7,17 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // fonction pour calculer la remise en ariary
+    public function getRemiseAr(int $remise, int $sousTotal): int {
+        $remiseAr = 0;
+
+        $remiseAr = $sousTotal * ($remise / 100);
+
+        return (int) ceil($remiseAr); 
+    }
+
     // fonction pour calculer la remise la plus haute
-    public function getRemisePlusHaute(int $remiseNuit, int $remiseFidelite) {
+    public function getRemisePlusHaute(int $remiseNuit, int $remiseFidelite): int {
         $remiseFinal = 0;
 
         if ($remiseNuit == $remiseFidelite) {
