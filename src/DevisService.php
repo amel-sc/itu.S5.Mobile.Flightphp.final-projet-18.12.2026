@@ -7,7 +7,21 @@ use Bungalows\Base;
 
 final class DevisService
 {
-    // function pour calculer le nombre de sejours terminés par client
+    // fonction pour vérifier si un sejour contient une hautesaison
+    public function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        $nuits = Dates::nuits($arrivee, $depart);
+
+        foreach ($nuits as $nuit) {
+            if (Saison::coefficient($nuit) === 150) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // fonction pour calculer le nombre de sejours terminés par client
     public function getNombreSejoursTermines(string $email, $date): int
     {
         $db = Base::ouvrir();
