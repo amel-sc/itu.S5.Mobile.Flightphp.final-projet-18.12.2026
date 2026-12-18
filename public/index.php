@@ -18,6 +18,7 @@ use Bungalows\DevisService;
 use Bungalows\Saison;
 use Bungalows\TarificationService;
 use Bungalows\ValidationDureeMinimum;
+use Bungalows\ReservationService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -83,20 +84,31 @@ Flight::route('POST /reserver', function () {
         'message' => null
     ]);
 });
+
 //   POST /annuler/@id    annule une réservation
 Flight::route('POST /annuler/@id', function ($id) {
-
     $db = Base::ouvrir();
-
     $jour = jourDuFormulaire();
 
-    // $service = new ReservationService();
+    $service = new ReservationService();
+    $resultat = $service->annuler($db, (int) $id, $jour);
 
-    // $message = $service->annuler($db, (int) $id, $jour);
+    if ($resultat['succes']) {
+        $message = [
+            'type' => 'ok',
+            'texte' => 'Réservation annulée. Pénalité : '
+                . $resultat['penalite'] . ' Ar. Remboursement : '
+                . $resultat['remboursement'] . ' Ar. Reste dû : '
+                . $resultat['reste_du'] . ' Ar.'
+        ];
+    } else {
+        $message = [
+            'type' => 'erreur',
+            'texte' => $resultat['erreur']
+        ];
+    }
 
-    page([
-        'message' => null
-    ]);
+    page(['message' => $message]);
 });
 
 //   POST /devis          calcule et affiche le devis, ou les refus
@@ -169,7 +181,7 @@ Flight::route('POST /devis', function () {
         );
 
         $refus = array_merge($refus, $erreursSejour);
-        
+
         // R7 : vérifier la durée minimale du séjour.
         $erreursDureeMinimum = ValidationDureeMinimum::valider(
             $saisie['arrivee'],
@@ -206,14 +218,14 @@ Flight::route('POST /devis', function () {
         ]);
 
     } else {
-        
+
         $devisService = new DevisService();
         // calculer le sous total
         $sousTotal = $devisService->getSousTotal($saisie['arrivee'], $saisie['depart'], $saisie['id_bungalow']);
-        
+
         // calculer la remise par le nombre de nuit
         $remiseNuit = $devisService->getRemiseNuit($saisie['arrivee'], $saisie['depart']);
-        
+
         // caluler la remise sur la fidélité
         $remiseFidelite = $devisService->getRemiseFidelite($saisie['email'], $saisie['arrivee'], $saisie['depart'], $jour);
 

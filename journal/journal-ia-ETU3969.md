@@ -25,6 +25,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4   | 13h30             | ChatGPT               | calcul coefficient saison ,prix nuite                   | gardée                                |                                                  | Vanille,8 février → 15 février 2027 , 1 / 0   | `c186e74`      |
 | 5   | 14h00             | ChatGPT               | modif de prixNuit                                       | gardée                                |                                                  | Vanille, 4 → 7 février 2027, inconnu,3,612000 | `c6d4c55 `     |
 | 6   | 14h30             | ChatGPT               | fonction valider duree minimum                          | gardée                                |                                                  | Vanille, 15 → 16 juillet 2027, inconnu,1/0    | `44580c5`      |
+| 7   | 15h               | ChatGPT               | fonction et regle pour annuler                          | gardée                                |                                                  | cliquer bouton annuler                        | `5cd8e51`      |
+
 
 
 
