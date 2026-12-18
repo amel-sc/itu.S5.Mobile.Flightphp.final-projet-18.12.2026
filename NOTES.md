@@ -15,6 +15,22 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+| Classe                 | Role                                                                 |
+| ---------------------- | -------------------------------------------------------------------- |
+| Base                   | Établit la connexion à la base de données SQLite.                    |
+| Dates                  | Fournit les outils de manipulation et de calcul des dates.           |
+| ValidationDates        | Vérifie le format des dates, la date d'arrivée et la date de départ. |
+| ValidationCapacite     | Vérifie la capacité du bungalow et le nombre de personnes.           |
+| ValidationSejour       | Vérifie les conditions générales du séjour.                          |
+| ValidationDureeMinimum | Vérifie le nombre minimum de nuits selon la saison.                  |
+| DisponibiliteService   | Vérifie si le bungalow est disponible pour les dates demandées.      |
+| Saison                 | Détermine le coefficient tarifaire selon la saison.                  |
+| DevisService           | Prépare les informations nécessaires au calcul du devis.             |
+| TarificationService    | Calcule les prix, les remises, la taxe et l'acompte.                 |
+| ReservationService     | Gère l'enregistrement et l'annulation des réservations.              |
+| AnnulationService      | Calcule les pénalités, les remboursements et les restes dus.         |
+
+
 ## Cas limites repérés (au moins 5)
 
 | N°  | Exigence | Cas limite | Décision prise | Comment vérifié |
