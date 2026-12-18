@@ -21,6 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h20 | 1 | Contrôle de la disponibilité de bungalow (R2) | `a85e7c0` | Reservation dans Baobab :  Arrivée = 04/09/2026 et Départ = 12/09/2026 : refus. | |
 | 2 | 18/12 14h04 | 2 | Récupérer la remise selon les nuits de réservation (R8) | `eaf5d6b` | 8 nuits affiche 10% de remise, 19 nuits affiche 15% de remise | |
 | 3 | 18/12 14:55 | 2 | Fonction pour récupérer la remise sur la fidélité | `a88f750` | pour rakoto@exemple.mg il a une remise de fidélité de 5% car il a 3 reservation confirmee. et pour rasoa@exemple.mg aucune car il a qu'une reservation confirmee | |
+| 4 | 18/12 15h18 | 2 | créer la fonction pour récupérer la remise la plus haute | `d9f1bea` | entre 15% de remise nuit et 8% de remise fidélite, c'est la remise nuit qui l'emporte | |
+| 5 | 18/12 15h18 | 2 | créer la fonction pour récupérer la remise en ar | `11955dc` | avec un sous total de 3 000 000 Ar et une remise de 15 % on le prix de la remise en ar : 450 000 Ar | |
 
 ## Relectures croisées
 
