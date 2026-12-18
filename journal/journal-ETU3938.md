@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 12h20 | 1 | Contrôle de la disponibilité de bungalow (R2) | `a85e7c0` | Reservation dans Baobab :  Arrivée = 04/09/2026 et Départ = 12/09/2026 : refus. | |
-| 2 | | | | | | |
+| 2 | 18/12 14h04 | 2 | Récupérer la remise selon les nuits de réservation (R8) | `eaf5d6b` | 8 nuits affiche 10% de remise, 19 nuits affiche 15% de remise | |
 | 3 | | | | | | |
 
 ## Relectures croisées

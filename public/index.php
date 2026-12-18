@@ -9,10 +9,12 @@ error_reporting(E_ALL);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationCapacite;
 use Bungalows\ValidationSejour;
 use Bungalows\DisponibiliteService;
+use Bungalows\DevisService;
 use Bungalows\Saison;
 use Bungalows\TarificationService;
 
@@ -185,8 +187,30 @@ Flight::route('POST /devis', function () {
     }
 
     // 7. Calculer les prix des nuits avec R5.
-    if (count($refus) === 0) {
+    if (count($refus) > 0) {
 
+       page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $refus
+            ]
+        ]);
+
+    } else {
+        $devisService = new DevisService();
+        // calculer le sous total
+        $sousTotal = $devisService->getSousTotal($saisie['arrivee'], $saisie['depart'], $saisie['id_bungalow']);
+
+        // calculer la remise
+        $remise = $devisService->getRemise($saisie['arrivee'], $saisie['depart'], $sousTotal);
+
+        // calculer le nombre de nuit
+        $nbNuits = Dates::ecartJours(
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+      
+        // tarif de la nuité
         $dateNuit = new DateTimeImmutable($saisie['arrivee']);
         $dateDepart = new DateTimeImmutable($saisie['depart']);
 
@@ -208,28 +232,25 @@ Flight::route('POST /devis', function () {
             $dateNuit = $dateNuit->modify('+1 day');
         }
 
+        $resultat = [
+            'lignes' => [
+                ['Nombre de nuits', $nbNuits . ' nuit(s)'],
+                ['Sous-total', $sousTotal],
+                ['Remise', $remise . ' %'],
+                ['Prix total du séjour', $total . ' Ar']
+            ],
+            'detail' => $detail,
+            'erreurs' => [],
+            'reservable' => true
+        ];
+
         page([
             'saisie' => $saisie,
-            'resultat' => [
-                'erreurs' => [],
-                'detail' => $detail,
-                'lignes' => [
-                    ['Prix total du séjour', $total . ' Ar']
-                ]
-            ],
             'message' => [
                 'type' => 'ok',
                 'texte' => 'Demande acceptable.'
-            ]
-        ]);
-
-    } else {
-
-        page([
-            'saisie' => $saisie,
-            'resultat' => [
-                'erreurs' => $refus
-            ]
+            ],
+            'resultat' => $resultat
         ]);
     }
 });
