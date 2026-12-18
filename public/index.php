@@ -12,6 +12,7 @@ use Bungalows\Base;
 use Bungalows\DisponibiliteService;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationCapacite;
+use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -61,45 +62,45 @@ Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
-Flight::route('POST /devis', function () {
+// Flight::route('POST /devis', function () {
 
-    $demande = demande();
+//     $demande = demande();
 
-    $disponibilite = new DisponibiliteService();
+//     $disponibilite = new DisponibiliteService();
 
-    // Vérifier la disponibilité
-    $estDisponible = $disponibilite->estDisponible(
-        $demande['id_bungalow'],
-        $demande['arrivee'],
-        $demande['depart']
-    );
+//     // Vérifier la disponibilité
+//     $estDisponible = $disponibilite->estDisponible(
+//         $demande['id_bungalow'],
+//         $demande['arrivee'],
+//         $demande['depart']
+//     );
 
-    // Liste des refus
-    $refus = [];
+//     // Liste des refus
+//     $refus = [];
 
-    // R1, R3 et R4 seront également vérifiées ici
-    // ...
+//     // R1, R3 et R4 seront également vérifiées ici
+//     // ...
 
-    if (!$estDisponible) {
-        $refus[] = "Le bungalow n'est pas disponible pour cette période.";
-    }
+//     if (!$estDisponible) {
+//         $refus[] = "Le bungalow n'est pas disponible pour cette période.";
+//     }
 
-    // Afficher le résultat
-    if (count($refus) > 0) {
-        page([
-            'saisie' => $demande,
-            'resultat' => ['erreurs' => $refus]
-        ]);
-    } else {
-        page([
-            'saisie' => $demande,
-            'message' => [
-                'type' => 'ok',
-                'texte' => 'Demande acceptable.'
-            ]
-        ]);
-    }
-});
+//     // Afficher le résultat
+//     if (count($refus) > 0) {
+//         page([
+//             'saisie' => $demande,
+//             'resultat' => ['erreurs' => $refus]
+//         ]);
+//     } else {
+//         page([
+//             'saisie' => $demande,
+//             'message' => [
+//                 'type' => 'ok',
+//                 'texte' => 'Demande acceptable.'
+//             ]
+//         ]);
+//     }
+// });
 //   POST /reserver       enregistre la réservation
 Flight::route('POST /reserver', function () {
 
@@ -148,13 +149,12 @@ Flight::route('POST /devis', function () {
         $jour
     );
 
-    // 4. Vérifier R3 uniquement si les dates sont valides
+    // 4. Vérifier R3 et R4 uniquement si les dates sont valides
     if (count($erreurs) === 0) {
 
-        // Ouvrir la base de données
+        // Vérifier la règle R3
         $db = Base::ouvrir();
 
-        // Rechercher la capacité du bungalow
         $requete = $db->prepare(
             'SELECT capacite FROM bungalow WHERE id = :id'
         );
@@ -165,22 +165,29 @@ Flight::route('POST /devis', function () {
 
         $bungalow = $requete->fetch();
 
-        // Vérifier que le bungalow existe
         if ($bungalow === false) {
 
             $erreurs[] = 'Le bungalow sélectionné est inconnu.';
 
         } else {
 
-            // Vérifier la règle R3
+            // Vérification de la capacité
             $erreursCapacite = ValidationCapacite::valider(
                 $saisie['adultes'],
                 $saisie['enfants'],
                 (int) $bungalow['capacite']
             );
 
-            // Ajouter les erreurs de capacité
             $erreurs = array_merge($erreurs, $erreursCapacite);
+
+            // Vérification de la règle R4
+            $erreursSejour = ValidationSejour::valider(
+                $saisie['arrivee'],
+                $saisie['depart'],
+                $saisie['adultes']
+            );
+
+            $erreurs = array_merge($erreurs, $erreursSejour);
         }
     }
 
@@ -194,7 +201,7 @@ Flight::route('POST /devis', function () {
 
     if (count($erreurs) === 0) {
         $resultat['lignes'][] = [
-            'Validation des dates et de la capacité',
+            'Validation des dates, de la capacité et du séjour',
             'Validées'
         ];
     }
@@ -206,5 +213,4 @@ Flight::route('POST /devis', function () {
         'resultat' => $resultat
     ]);
 });
-
 Flight::start();

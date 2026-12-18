@@ -15,12 +15,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure           | Niveau | Tâche réalisée            | Hash du commit | Jeu d'essai vérifié | Remarque                              |
-| --- | ----------------------- | ------ | ------------------------- | -------------- | ------------------- | ------------------------------------- |
-| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3) | `a1b2c3d`      | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1   | 11h54                   | 1      | Validation date(R1)       | `a227ee9`      | depart < arrivee    |                                       |
-| 2   | 12h24                   | 1      | Validation capacite(R1)   | `6d66808`      | Ylang 2/1           |                                       |
-| 3   |                         |        |                           |                |                     |                                       |
+| N°  | Date et heure           | Niveau | Tâche réalisée            | Hash du commit | Jeu d'essai vérifié                       | Remarque                              |
+| --- | ----------------------- | ------ | ------------------------- | -------------- | ----------------------------------------- | ------------------------------------- |
+| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3) | `a1b2c3d`      | Vanille 2/5 : refus                       | Oubli de l'arrondi supérieur, corrigé |
+| 1   | 11h54                   | 1      | Validation date(R1)       | `a227ee9`      | depart < arrivee                          |                                       |
+| 2   | 12h24                   | 1      | Validation capacite(R3)   | `6d66808`      | Ylang 2/1                                 |                                       |
+| 3   | 12h48                   | 1      | Validation sejour         | `40c9ee8 `     | Vanille,10 février → 13 mars 2027 , 2 / 0 |                                       |  |
 
 ## Relectures croisées
 
@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 | ------ | --------- | ------------------------ | ------------------- |
-| 1      |           |                          |                     |
+| 1      | `a85e7c0` | double route post devis  | `40c9ee8`           |
 | 2      |           |                          |                     |
 | 3      |           |                          |                     |
 
