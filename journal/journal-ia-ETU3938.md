@@ -25,6 +25,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 14h30 | Assistant ChatGPT | Créer une fonction pour récupérer la remise total d'un client | modifiée | la colonne pour récupérer l'email, de email_client à email | `8c471b1` | 
 | 5 | 15h18 | Assistant ChatGPT | Vérifier si les fonctions pour récupérer la plus haute remise et pour calculer la remise la plus haute sont correcte | gardée | | `54cf0cc` | 
 | 6 | 15h33 | Assistant ChatGPT | Demander la fonction pour récupérer le minimum entre deux nombre | gardée | | `8e0e5b8` | 
+| 7 | 15h56 | Assistant ChatGPT | Comment faire l'arrondi au millier d'ariary supérieur | gardée | | `775d537` | 
 
 
 ## Bilan personnel (trois à cinq lignes)

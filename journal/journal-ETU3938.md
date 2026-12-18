@@ -23,7 +23,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 14:55 | 2 | Fonction pour récupérer la remise sur la fidélité | `a88f750` | pour rakoto@exemple.mg il a une remise de fidélité de 5% car il a 3 reservation confirmee. et pour rasoa@exemple.mg aucune car il a qu'une reservation confirmee | |
 | 4 | 18/12 15h18 | 2 | créer la fonction pour récupérer la remise la plus haute | `d9f1bea` | entre 15% de remise nuit et 8% de remise fidélite, c'est la remise nuit qui l'emporte | |
 | 5 | 18/12 15h18 | 2 | créer la fonction pour récupérer la remise en ar | `11955dc` | avec un sous total de 3 000 000 Ar et une remise de 15 % on le prix de la remise en ar : 450 000 Ar | |
-| 6 | 18/12 15h33 | Créer la fonction pour récupérer le taxe de la sejour | `8e0e5b8` | pour un sejour de 25 nuits et 2 adultes, on a un taxe de 28 000 Ar | |
+| 6 | 18/12 15h33 | 2 | Créer la fonction pour récupérer le taxe de la sejour | `8e0e5b8` | pour un sejour de 25 nuits et 2 adultes, on a un taxe de 28 000 Ar | |
+| 7 | 18/12 15h56 | 2 | Créer la fonction pour récupérer l'acompte | `775d537` | Pour un net de 574 080 Ar on a un acompte de 173 000 Ar car en normalement ça donne 172 224 Ar mais arrondi | |
 
 ## Relectures croisées
 
