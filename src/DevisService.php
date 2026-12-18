@@ -7,6 +7,32 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // fonction pour calculer la remise de fidélite
+    public function getRemiseFidelite(
+        string $email,
+        string $arrivee,
+        string $depart
+    ): int {
+
+        // Vérifier la haute saison
+        if ($this->contientHauteSaison($arrivee, $depart)) {
+            return 0;
+        }
+
+        // Compter les séjours terminés
+        $nombreSejours = $this->getNombreSejoursTermines($email);
+
+        if ($nombreSejours >= 5) {
+            return 8;
+        }
+
+        if ($nombreSejours >= 2) {
+            return 5;
+        }
+
+        return 0;
+    }
+
     // fonction pour vérifier si un sejour contient une hautesaison
     public function contientHauteSaison(string $arrivee, string $depart): bool
     {
