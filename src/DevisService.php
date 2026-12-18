@@ -7,6 +7,14 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // Calculer la taxe de séjour
+    public function getTaxeSejour(int $adultes, int $nbNuits): int
+    {
+        $nuitsTaxables = min($nbNuits, 7);
+
+        return 2000 * $adultes * $nuitsTaxables;
+    }
+
     // fonction pour calculer la remise en ariary
     public function getRemiseAr(int $remise, int $sousTotal): int {
         $remiseAr = $sousTotal * ($remise / 100);
