@@ -75,13 +75,13 @@ Flight::route('POST /reserver', function () {
     $demande = demande();
     $jour = jourDuFormulaire();
 
-    // $service = new ReservationService();
+    $service = new ReservationService();
 
-    // $message = $service->reserver($db, $demande, $jour);
+    $message = $service->reserver($db, $demande, $jour);
 
     page([
         'saisie' => $demande,
-        'message' => null
+        'message' => $message
     ]);
 });
 
