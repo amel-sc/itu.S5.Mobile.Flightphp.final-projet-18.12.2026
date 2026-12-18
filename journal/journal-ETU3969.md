@@ -34,8 +34,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash |
-| ------ | ------------- | ---- |
-| 1      | `niveau-1`    |      |
-| 2      | `niveau-2`    |      |
-| 3      | `niveau-3`    |      |
+| Niveau | Étiquette Git | Hash      |
+| ------ | ------------- | --------- |
+| 1      | `niveau-1`    | `b3ce4c7` |
+| 2      | `niveau-2`    |           |
+| 3      | `niveau-3`    |           |
