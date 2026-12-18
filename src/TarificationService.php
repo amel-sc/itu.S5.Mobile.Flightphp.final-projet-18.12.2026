@@ -7,10 +7,25 @@ final class TarificationService
 {
     public static function prixNuit(int $prixBase, string $date): int
     {
-        $coefficient = Saison::coefficient($date);
+        // R5 : coefficient de saison.
+        $coefficientSaison = Saison::coefficient($date);
 
-        $prix = $prixBase * $coefficient / 100;
+        // R6 : coefficient du week-end.
+        $dateNuit = new \DateTimeImmutable($date);
+        $jourSemaine = (int) $dateNuit->format('N');
 
-        return (int) round($prix);
+        $coefficientWeekEnd = 100;
+
+        if ($jourSemaine === 5 || $jourSemaine === 6) {
+            $coefficientWeekEnd = 120;
+        }
+
+        // Combiner R5 et R6.
+        $numerateur = $prixBase
+            * $coefficientSaison
+            * $coefficientWeekEnd;
+
+        // Arrondi à l'ariary le plus proche.
+        return intdiv($numerateur + 5000, 10000);
     }
 }

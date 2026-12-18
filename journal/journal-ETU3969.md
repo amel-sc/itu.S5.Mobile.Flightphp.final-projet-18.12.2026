@@ -15,13 +15,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure           | Niveau | Tâche réalisée                       | Hash du commit | Jeu d'essai vérifié                         | Remarque                              |
-| --- | ----------------------- | ------ | ------------------------------------ | -------------- | ------------------------------------------- | ------------------------------------- |
-| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3)            | `a1b2c3d`      | Vanille 2/5 : refus                         | Oubli de l'arrondi supérieur, corrigé |
-| 1   | 11h54                   | 1      | Validation date(R1)                  | `a227ee9`      | depart < arrivee                            |                                       |
-| 2   | 12h24                   | 1      | Validation capacite(R3)              | `6d66808`      | Ylang 2/1                                   |                                       |
-| 3   | 12h48                   | 1      | Validation sejour                    | `40c9ee8`     | Vanille,10 février → 13 mars 2027 , 2 / 0   |                                       |
-| 4   | 13h59                   | 2      | Calcul prix nuite en fonction saison | `c186e74`     | Vanille,8 février → 15 février 2027 , 1 / 0 |                                       |
+| N°  | Date et heure           | Niveau | Tâche réalisée                       | Hash du commit | Jeu d'essai vérifié                             | Remarque                              |
+| --- | ----------------------- | ------ | ------------------------------------ | -------------- | ----------------------------------------------- | ------------------------------------- |
+| 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3)            | `a1b2c3d`      | Vanille 2/5 : refus                             | Oubli de l'arrondi supérieur, corrigé |
+| 1   | 11h54                   | 1      | Validation date(R1)                  | `a227ee9`      | depart < arrivee                                |                                       |
+| 2   | 12h24                   | 1      | Validation capacite(R3)              | `6d66808`      | Ylang 2/1                                       |                                       |
+| 3   | 12h48                   | 1      | Validation sejour                    | `40c9ee8`      | Vanille,10 février → 13 mars 2027 , 2 / 0       |                                       |
+| 4   | 13h59                   | 2      | Calcul prix nuite en fonction saison | `c186e74`      | Vanille,8 février → 15 février 2027 , 1 / 0     |                                       |
+| 5   | 14h31                   | 2      | Calcul majoration weekend            | ``             | Vanille, 4 → 7 février 2027, inconnu	,3,612 000 |                                       |
+
 
 
 ## Relectures croisées
