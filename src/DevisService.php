@@ -7,6 +7,31 @@ use Bungalows\Base;
 
 final class DevisService
 {
+    // Calculer l'acompte
+    public function getAcompte(
+        int $net,
+        string $arrivee,
+        string $jour
+    ): int {
+
+        // Calculer le nombre de jours avant l'arrivée
+        $delai = Dates::ecartJours($jour, $arrivee);
+
+        // Si l'arrivée est dans moins de 7 jours
+        if ($delai < 7) {
+            return $net;
+        }
+
+        // Calculer 30 % du net
+        $acompte = $net * 0.30;
+
+        // Arrondir au millier supérieur
+        $acompte = (int) (ceil($acompte / 1000) * 1000);
+
+        // Ne pas dépasser le net
+        return min($acompte, $net);
+    }
+
     // Calculer la taxe de séjour
     public function getTaxeSejour(int $adultes, int $nbNuits): int
     {
