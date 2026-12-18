@@ -189,7 +189,7 @@ Flight::route('POST /devis', function () {
     // 7. Calculer les prix des nuits avec R5.
     if (count($refus) > 0) {
 
-       page([
+        page([
             'saisie' => $saisie,
             'resultat' => [
                 'erreurs' => $refus
@@ -209,7 +209,7 @@ Flight::route('POST /devis', function () {
             $saisie['arrivee'],
             $saisie['depart']
         );
-      
+
         // tarif de la nuité
         $dateNuit = new DateTimeImmutable($saisie['arrivee']);
         $dateDepart = new DateTimeImmutable($saisie['depart']);
